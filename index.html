@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf6f0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Check-in" />
+  <title>Check-in: Europa</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- VIEW 1: REISEPASS / STÄDTE-AUSWAHL -->
+    <main id="view-passport" class="view view-passport">
+      <header class="passport-header">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">REISE-LOGIK</p>
+            <h1>Check-in: Europa</h1>
+          </div>
+          <div class="header-actions">
+            <button id="btn-theme-home" class="icon-btn" type="button" aria-label="Abend-Modus">🌙</button>
+            <button id="btn-rules-home" class="icon-btn" type="button" aria-label="Regeln">?</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Dein Reisepass</span>
+            <strong id="progress-text">0 / 15 Stempel</strong>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="passport-scroll">
+        <!-- Tages-Etappe -->
+        <button id="daily-card-btn" class="daily-card" type="button">
+          <div class="daily-left">
+            <span class="daily-emoji" aria-hidden="true">🧭</span>
+            <div>
+              <div class="daily-title">Tages-Etappe</div>
+              <div id="daily-card-meta" class="daily-meta">Heute · 6×6 · Entspannt</div>
+            </div>
+          </div>
+          <span id="daily-card-badge" class="daily-badge">HEUTE</span>
+        </button>
+
+        <!-- Freies Spiel -->
+        <div class="free-play-bar">
+          <span class="free-play-label">Freie Reise:</span>
+          <div class="free-play-pills">
+            <button type="button" class="size-pill" data-random-size="5">5×5</button>
+            <button type="button" class="size-pill" data-random-size="6">6×6</button>
+            <button type="button" class="size-pill" data-random-size="7">7×7</button>
+            <button type="button" class="size-pill" data-random-size="8">8×8</button>
+          </div>
+        </div>
+
+        <!-- 15 Städte -->
+        <h2 class="section-heading">Europa-Route</h2>
+        <div id="passport-grid" class="passport-grid"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: SPIELFELD -->
+    <main id="view-game" class="view view-game hidden">
+      <header class="game-header">
+        <button id="btn-back" class="back-btn" type="button" aria-label="Zurück zum Reisepass">
+          ← Pass
+        </button>
+        <div class="game-title-wrap">
+          <h2 id="game-city-title">☕ Wien</h2>
+          <p id="game-city-sub">Österreich · 5×5 · Leicht</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-sound-game" class="icon-btn" type="button" aria-label="Ton an">🔊</button>
+          <button id="btn-rules-game" class="icon-btn" type="button" aria-label="Regeln">?</button>
+        </div>
+      </header>
+
+      <div class="game-stage">
+        <div id="status-pill" class="status-pill" role="status" aria-live="polite">
+          5 Check-ins zu setzen
+        </div>
+
+        <div class="board-frame">
+          <div id="board" class="board" role="grid" aria-label="Spielbrett"></div>
+        </div>
+
+        <p class="gesture-hint">Tippen: × → Pin · Wischen: mehrere × markieren</p>
+      </div>
+
+      <!-- Daumen-Leiste unten -->
+      <footer class="thumb-dock">
+        <button id="btn-undo" class="dock-btn" type="button" disabled>
+          <span class="dock-icon" aria-hidden="true">↩</span>
+          <span class="dock-label">Zurück</span>
+        </button>
+        <button id="btn-hint" class="dock-btn" type="button">
+          <span class="dock-icon" aria-hidden="true">💡</span>
+          <span class="dock-label">Tipp</span>
+        </button>
+        <button id="btn-autox" class="dock-btn active" type="button" aria-pressed="true">
+          <span class="dock-icon" aria-hidden="true">×</span>
+          <span class="dock-label">Auto-×</span>
+        </button>
+        <button id="btn-reset" class="dock-btn" type="button">
+          <span class="dock-icon" aria-hidden="true">↺</span>
+          <span class="dock-label">Neu</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- REGELN MODAL -->
+  <div id="modal-rules" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="modal-card">
+      <h3 id="rules-title">So funktioniert Check-in</h3>
+      <ul class="rules-list">
+        <li>
+          <span class="rule-badge">1</span>
+          <span>Platziere genau <strong>1 Check-in (📍)</strong> in jeder <strong>Zeile</strong>, jeder <strong>Spalte</strong> und jedem <strong>farbigen Viertel</strong>.</span>
+        </li>
+        <li>
+          <span class="rule-badge">2</span>
+          <span>Zwei Check-ins dürfen sich <strong>nicht berühren</strong> – auch nicht diagonal über Eck.</span>
+        </li>
+        <li>
+          <span class="rule-badge">3</span>
+          <span><strong>Ein-Finger-Steuerung:</strong> 1× Tippen setzt ein <strong>×</strong>, 2× Tippen setzt den <strong>Pin</strong>. Wische über leere Felder, um schnell mehrere <strong>×</strong> zu setzen.</span>
+        </li>
+      </ul>
+      <p class="rules-note">Ganz entspannt ohne Zeitdruck – jedes Rätsel hat genau eine eindeutige Lösung.</p>
+      <button id="btn-close-rules" class="primary-btn" type="button">Alles klar, los geht’s!</button>
+    </div>
+  </div>
+
+  <!-- SIEG / POSTKARTEN-MODAL -->
+  <div id="modal-win" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="win-city-title">
+    <div class="modal-card win-card">
+      <div class="passport-stamp" aria-hidden="true">
+        <span class="stamp-top">BESUCHT</span>
+        <strong id="win-stamp-code">VIE</strong>
+        <span id="win-stamp-city">WIEN</span>
+      </div>
+      <h3 id="win-city-title">☕ Wien besucht!</h3>
+      <p id="win-fact" class="win-fact"></p>
+      <div class="win-actions">
+        <button id="btn-next-city" class="primary-btn" type="button">Weiter →</button>
+        <button id="btn-win-passport" class="secondary-btn" type="button">Zum Reisepass</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

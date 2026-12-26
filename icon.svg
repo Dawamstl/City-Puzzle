@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2A5C6B"/>
+  <rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="#F4E6D4" stroke-width="10" stroke-dasharray="18 14" opacity="0.65"/>
+  <circle cx="256" cy="212" r="88" fill="#E8A87C"/>
+  <path d="M256 124c-48.6 0-88 39.4-88 88 0 66 88 176 88 176s88-110 88-176c0-48.6-39.4-88-88-88z" fill="#C85A3B"/>
+  <circle cx="256" cy="212" r="34" fill="#FAF6F0"/>
+  <text x="256" y="438" text-anchor="middle" font-family="Georgia, serif" font-size="48" font-weight="bold" letter-spacing="6" fill="#FAF6F0">EUROPA</text>
+</svg>
