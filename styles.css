@@ -11,24 +11,26 @@
   --terracotta: #c85a3b;
   --terracotta-soft: #fae8e2;
   --border: #e5dbcd;
-  --board-line: #2c2621;
-  --cell-hairline: rgba(44, 38, 33, 0.14);
-  --pin-color: #243b45;
+  --board-line: #5b5147;
+  --road-color: #fbf8f2;
+  --road-edge: rgba(66, 56, 46, 0.24);
+  --cell-hairline: rgba(66, 56, 46, 0.13);
+  --pin-color: #1f5261;
   --pin-dot: #faf6f0;
   --x-color: rgba(44, 38, 33, 0.62);
   --autox-color: rgba(44, 38, 33, 0.28);
-  --shadow: 0 8px 24px rgba(44, 38, 33, 0.08);
+  --shadow: 0 10px 28px rgba(44, 38, 33, 0.09);
 
-  /* 9 harmonious pastel travel-map region colors */
-  --reg-0: #f6d8c6; /* Apricot */
-  --reg-1: #cde4dc; /* Sage Mint */
-  --reg-2: #d6dff2; /* Periwinkle */
-  --reg-3: #f5e6b3; /* Warm Sand */
-  --reg-4: #e9d3e8; /* Lavender */
-  --reg-5: #cfe6f0; /* Sky */
-  --reg-6: #f2cfd1; /* Rose */
-  --reg-7: #dce7c2; /* Olive Mist */
-  --reg-8: #e6d7c5; /* Linen */
+  /* 9 harmonious boutique city-map district colors (high contrast against cream roads) */
+  --reg-0: #f3cdb6; /* Altstadt Apricot */
+  --reg-1: #bfdccb; /* Park Sage */
+  --reg-2: #c4d7ec; /* Flussufer Sky */
+  --reg-3: #f1df9f; /* Markt Sand */
+  --reg-4: #dfc4e0; /* Kultur Lavender */
+  --reg-5: #b8dce8; /* Hafen Blue */
+  --reg-6: #ecc0c5; /* Garten Rose */
+  --reg-7: #cfe0b0; /* Allee Olive */
+  --reg-8: #decbb6; /* Bahnhof Linen */
 }
 
 [data-theme="dark"] {
@@ -42,9 +44,11 @@
   --terracotta: #e57a5c;
   --terracotta-soft: #3d241d;
   --border: #3c352f;
-  --board-line: #151210;
-  --cell-hairline: rgba(255, 255, 255, 0.13);
-  --pin-color: #1d1a18;
+  --board-line: #4d453d;
+  --road-color: #24201d;
+  --road-edge: rgba(0, 0, 0, 0.35);
+  --cell-hairline: rgba(255, 255, 255, 0.14);
+  --pin-color: #17343d;
   --pin-dot: #faf6f0;
   --x-color: rgba(24, 20, 17, 0.72);
   --autox-color: rgba(24, 20, 17, 0.34);
@@ -53,10 +57,10 @@
   /* Muted cozy evening region tones (kept legible for pins & X) */
   --reg-0: #c89f88;
   --reg-1: #8eb3a7;
-  --reg-2: #9ba8c4;
+  --reg-2: #92aac9;
   --reg-3: #cbb87e;
   --reg-4: #b89ab7;
-  --reg-5: #8fb2c2;
+  --reg-5: #84adc0;
   --reg-6: #c59599;
   --reg-7: #a5b587;
   --reg-8: #b5a38e;
@@ -487,25 +491,73 @@ h1 {
   color: #ffffff;
 }
 
-.board-frame {
-  padding: 6px;
-  border-radius: 18px;
+.board-frame.map-frame {
+  padding: 10px 14px 14px 10px;
+  border-radius: 20px;
   background: var(--surface);
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
+  box-shadow: var(--shadow), inset 0 0 0 1px var(--border);
+  border: 1.5px solid var(--border);
+}
+
+.map-grid-wrap {
+  display: grid;
+  grid-template-columns: 22px auto;
+  grid-template-rows: 22px auto;
+  align-items: center;
+  justify-items: center;
+  gap: 4px;
+}
+
+.map-compass {
+  width: 20px;
+  height: 20px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-compass svg {
+  width: 100%;
+  height: 100%;
+}
+
+.map-cols {
+  --grid-size: 5;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), 1fr);
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.map-rows {
+  --grid-size: 5;
+  height: 100%;
+  display: grid;
+  grid-template-rows: repeat(var(--grid-size), 1fr);
+  align-items: center;
+  justify-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-muted);
 }
 
 .board {
   --grid-size: 5;
-  width: min(88vw, 408px, 54dvh);
-  height: min(88vw, 408px, 54dvh);
+  width: min(82vw, 392px, 51dvh);
+  height: min(82vw, 392px, 51dvh);
   display: grid;
   grid-template-columns: repeat(var(--grid-size), 1fr);
   grid-template-rows: repeat(var(--grid-size), 1fr);
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
   touch-action: none;
   border: 2px solid var(--board-line);
+  background: var(--road-color);
 }
 
 .cell {
@@ -515,24 +567,134 @@ h1 {
   justify-content: center;
   border: 0.5px solid var(--cell-hairline);
   cursor: pointer;
+  background-repeat: repeat;
   transition: filter 0.12s ease;
 }
 
-/* Crisp region boundaries */
-.cell.b-top { border-top: 2.2px solid var(--board-line); }
-.cell.b-bottom { border-bottom: 2.2px solid var(--board-line); }
-.cell.b-left { border-left: 2.2px solid var(--board-line); }
-.cell.b-right { border-right: 2.2px solid var(--board-line); }
+/* Boutique city-map cream roads separating districts */
+.cell.b-top { border-top: 2.2px solid var(--road-color); }
+.cell.b-bottom { border-bottom: 2.2px solid var(--road-color); }
+.cell.b-left { border-left: 2.2px solid var(--road-color); }
+.cell.b-right { border-right: 2.2px solid var(--road-color); }
 
-.reg-0 { background-color: var(--reg-0); }
-.reg-1 { background-color: var(--reg-1); }
-.reg-2 { background-color: var(--reg-2); }
-.reg-3 { background-color: var(--reg-3); }
-.reg-4 { background-color: var(--reg-4); }
-.reg-5 { background-color: var(--reg-5); }
-.reg-6 { background-color: var(--reg-6); }
-.reg-7 { background-color: var(--reg-7); }
-.reg-8 { background-color: var(--reg-8); }
+/* Subtle inner road casing on district borders so cream roads look crisp */
+.cell.b-top::after,
+.cell.b-bottom::after,
+.cell.b-left::after,
+.cell.b-right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-top: 0 solid transparent;
+  border-right: 0 solid transparent;
+  border-bottom: 0 solid transparent;
+  border-left: 0 solid transparent;
+}
+.cell.b-top::after { border-top: 1px solid var(--road-edge); }
+.cell.b-bottom::after { border-bottom: 1px solid var(--road-edge); }
+.cell.b-left::after { border-left: 1px solid var(--road-edge); }
+.cell.b-right::after { border-right: 1px solid var(--road-edge); }
+
+/* 9 district colors with subtle city-map SVG textures */
+.reg-0 {
+  background-color: var(--reg-0);
+  /* Altstadt: subtle city blocks */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='3' y='3' width='8' height='6' rx='1' fill='%232c2621' fill-opacity='0.06'/%3E%3Crect x='14' y='13' width='7' height='8' rx='1' fill='%232c2621' fill-opacity='0.06'/%3E%3C/svg%3E");
+}
+.reg-1 {
+  background-color: var(--reg-1);
+  /* Park: tiny tree dots */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='6' cy='6' r='1.8' fill='%231d4738' fill-opacity='0.09'/%3E%3Ccircle cx='16' cy='15' r='1.5' fill='%231d4738' fill-opacity='0.08'/%3E%3C/svg%3E");
+}
+.reg-2 {
+  background-color: var(--reg-2);
+  /* Flussufer: subtle water waves */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 7 Q7 3 14 7 T28 7' fill='none' stroke='%231d405e' stroke-opacity='0.09' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+.reg-3 {
+  background-color: var(--reg-3);
+  /* Markt: fine plaza diagonal */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M0 16L16 0' stroke='%235c4716' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+}
+.reg-4 {
+  background-color: var(--reg-4);
+  /* Kulturviertel: fine architectural grid */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M18 0H0V18' fill='none' stroke='%2347294a' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+}
+.reg-5 {
+  background-color: var(--reg-5);
+  /* Hafen: gentle ripples */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M2 6h8M14 10h7' stroke='%23194257' stroke-opacity='0.09' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.reg-6 {
+  background-color: var(--reg-6);
+  /* Garten: tiny botanical dots */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='5' cy='12' r='1.3' fill='%2363242b' fill-opacity='0.08'/%3E%3Ccircle cx='13' cy='5' r='1.1' fill='%2363242b' fill-opacity='0.07'/%3E%3C/svg%3E");
+}
+.reg-7 {
+  background-color: var(--reg-7);
+  /* Allee: subtle park lines */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M4 10h12M10 4v12' stroke='%23334719' stroke-opacity='0.06' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.reg-8 {
+  background-color: var(--reg-8);
+  /* Bahnhof: subtle track dashes */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M0 10h20' stroke='%23473726' stroke-opacity='0.06' stroke-width='1' stroke-dasharray='3 4'/%3E%3C/svg%3E");
+}
+
+.mark-slot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.district-label {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  z-index: 1;
+  max-width: calc(100% - 5px);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(0.45rem, 1.85vw, 0.62rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: rgba(38, 31, 25, 0.56);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.district-label.span-2 {
+  max-width: calc(195% - 6px);
+  z-index: 2;
+}
+
+.board[data-size="8"] .district-label,
+.board[data-size="9"] .district-label {
+  font-size: clamp(0.39rem, 1.45vw, 0.52rem);
+  top: 1px;
+  left: 2px;
+}
+
+[data-theme="dark"] .district-label {
+  color: rgba(24, 19, 15, 0.72);
+}
+
+/* Gently soften label when a pin or X sits on that anchor cell */
+.cell.has-pin .district-label,
+.cell.has-x .district-label {
+  opacity: 0.25;
+}
 
 .pin-icon {
   width: 64%;

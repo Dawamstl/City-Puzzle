@@ -91,8 +91,19 @@
           5 Check-ins zu setzen
         </div>
 
-        <div class="board-frame">
-          <div id="board" class="board" role="grid" aria-label="Spielbrett"></div>
+        <div class="board-frame map-frame">
+          <div class="map-grid-wrap">
+            <div class="map-compass" aria-hidden="true" title="Nord">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+                <path d="M12 3.5L14.2 12L12 10.6L9.8 12Z" fill="var(--terracotta)"/>
+                <path d="M12 20.5L14.2 12L12 13.4L9.8 12Z" fill="currentColor" opacity="0.5"/>
+              </svg>
+            </div>
+            <div id="map-cols" class="map-cols" aria-hidden="true"></div>
+            <div id="map-rows" class="map-rows" aria-hidden="true"></div>
+            <div id="board" class="board" role="grid" aria-label="Spielbrett"></div>
+          </div>
         </div>
 
         <p class="gesture-hint">Tippen: × → Pin · Wischen: mehrere × markieren</p>

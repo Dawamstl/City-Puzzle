@@ -67,6 +67,13 @@ export const CITY_PUZZLES = [
         4,
         3
       ]
+    ],
+    "districts": [
+      "Altstadt",
+      "Leopoldstadt",
+      "Neubau",
+      "Prater",
+      "Döbling"
     ]
   },
   {
@@ -136,6 +143,13 @@ export const CITY_PUZZLES = [
         4,
         3
       ]
+    ],
+    "districts": [
+      "Altstadt",
+      "Kleinseite",
+      "Hradschin",
+      "Neustadt",
+      "Vinohrady"
     ]
   },
   {
@@ -205,6 +219,13 @@ export const CITY_PUZZLES = [
         4,
         3
       ]
+    ],
+    "districts": [
+      "Altstadt",
+      "Seefeld",
+      "Enge",
+      "Wiedikon",
+      "Hottingen"
     ]
   },
   {
@@ -291,6 +312,14 @@ export const CITY_PUZZLES = [
         5,
         4
       ]
+    ],
+    "districts": [
+      "San Marco",
+      "Dorsoduro",
+      "Cannaregio",
+      "San Polo",
+      "Castello",
+      "Santa Croce"
     ]
   },
   {
@@ -377,6 +406,14 @@ export const CITY_PUZZLES = [
         5,
         1
       ]
+    ],
+    "districts": [
+      "Jordaan",
+      "Grachten",
+      "De Pijp",
+      "Oud-West",
+      "Centrum",
+      "Noord"
     ]
   },
   {
@@ -463,6 +500,14 @@ export const CITY_PUZZLES = [
         5,
         1
       ]
+    ],
+    "districts": [
+      "Alfama",
+      "Baixa",
+      "Bairro Alto",
+      "Chiado",
+      "Belém",
+      "Graça"
     ]
   },
   {
@@ -568,6 +613,15 @@ export const CITY_PUZZLES = [
         6,
         4
       ]
+    ],
+    "districts": [
+      "Marais",
+      "Montmartre",
+      "Louvre",
+      "Latin",
+      "Bastille",
+      "St-Germain",
+      "Pigalle"
     ]
   },
   {
@@ -673,6 +727,15 @@ export const CITY_PUZZLES = [
         6,
         6
       ]
+    ],
+    "districts": [
+      "Gòtic",
+      "Eixample",
+      "Gràcia",
+      "El Born",
+      "Barceloneta",
+      "Raval",
+      "Montjuïc"
     ]
   },
   {
@@ -778,6 +841,15 @@ export const CITY_PUZZLES = [
         6,
         4
       ]
+    ],
+    "districts": [
+      "Trastevere",
+      "Monti",
+      "Centro",
+      "Testaccio",
+      "Prati",
+      "Navona",
+      "Esquilino"
     ]
   },
   {
@@ -883,6 +955,15 @@ export const CITY_PUZZLES = [
         6,
         3
       ]
+    ],
+    "districts": [
+      "Nyhavn",
+      "Vesterbro",
+      "Nørrebro",
+      "Østerbro",
+      "Indre By",
+      "Amager",
+      "Valby"
     ]
   },
   {
@@ -1009,6 +1090,16 @@ export const CITY_PUZZLES = [
         7,
         3
       ]
+    ],
+    "districts": [
+      "Soho",
+      "Camden",
+      "Westminster",
+      "Shoreditch",
+      "Chelsea",
+      "Notting Hill",
+      "Greenwich",
+      "Mayfair"
     ]
   },
   {
@@ -1135,6 +1226,16 @@ export const CITY_PUZZLES = [
         7,
         6
       ]
+    ],
+    "districts": [
+      "Plaka",
+      "Monastiraki",
+      "Kolonaki",
+      "Psyrri",
+      "Exarchia",
+      "Koukaki",
+      "Thissio",
+      "Pangrati"
     ]
   },
   {
@@ -1261,6 +1362,16 @@ export const CITY_PUZZLES = [
         7,
         6
       ]
+    ],
+    "districts": [
+      "Gamla Stan",
+      "Södermalm",
+      "Östermalm",
+      "Norrmalm",
+      "Djurgården",
+      "Vasastan",
+      "Kungsholm",
+      "Skeppsholm"
     ]
   },
   {
@@ -1410,6 +1521,17 @@ export const CITY_PUZZLES = [
         8,
         0
       ]
+    ],
+    "districts": [
+      "Old Town",
+      "New Town",
+      "Leith",
+      "Stockbridge",
+      "Morningside",
+      "Dean Village",
+      "Marchmont",
+      "Portobello",
+      "Bruntsfield"
     ]
   },
   {
@@ -1559,6 +1681,17 @@ export const CITY_PUZZLES = [
         8,
         4
       ]
+    ],
+    "districts": [
+      "Miðborg",
+      "Vesturbær",
+      "Hlíðar",
+      "Laugardalur",
+      "Háaleiti",
+      "Breiðholt",
+      "Árbær",
+      "Grafarvogur",
+      "Grafarholt"
     ]
   }
 ];

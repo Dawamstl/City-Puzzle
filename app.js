@@ -5,6 +5,17 @@ const STORAGE_KEY = 'checkin_europa_v1';
 
 // Soft, distinct, harmonious travel-map palette (light & dark handled via CSS vars)
 const REGION_CLASS_PREFIX = 'reg-';
+const FALLBACK_DISTRICTS = [
+  'Altstadt',
+  'Parkviertel',
+  'Flussufer',
+  'Marktplatz',
+  'Kultur',
+  'Hafen',
+  'Garten',
+  'Allee',
+  'Bahnhof',
+];
 
 const defaultState = {
   solved: {},        // { [puzzleId]: { solvedAt: isoString } }
@@ -135,6 +146,8 @@ const gameCityTitle = $('game-city-title');
 const gameCitySub = $('game-city-sub');
 const statusPill = $('status-pill');
 const boardEl = $('board');
+const mapColsEl = $('map-cols');
+const mapRowsEl = $('map-rows');
 
 const btnBack = $('btn-back');
 const btnUndo = $('btn-undo');
@@ -284,6 +297,48 @@ function buildBoardDOM() {
   boardEl.style.setProperty('--grid-size', n);
   boardEl.dataset.size = String(n);
 
+  // Render map coordinates (A..I across top, 1..9 down left)
+  const letters = 'ABCDEFGHI';
+  mapColsEl.innerHTML = '';
+  mapColsEl.style.setProperty('--grid-size', n);
+  for (let c = 0; c < n; c++) {
+    const span = document.createElement('span');
+    span.textContent = letters[c] || String(c + 1);
+    mapColsEl.appendChild(span);
+  }
+
+  mapRowsEl.innerHTML = '';
+  mapRowsEl.style.setProperty('--grid-size', n);
+  for (let r = 0; r < n; r++) {
+    const span = document.createElement('span');
+    span.textContent = String(r + 1);
+    mapRowsEl.appendChild(span);
+  }
+
+  // Pick one clean anchor cell per district for its real neighborhood name
+  const districts = currentPuzzle.districts || FALLBACK_DISTRICTS;
+  const labelAnchors = new Map(); // "r,c" -> { name, span2 }
+  for (let rid = 0; rid < n; rid++) {
+    let best = null;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (grid[r][c] !== rid) continue;
+        const hasRight = c + 1 < n && grid[r][c + 1] === rid;
+        if (!best || (hasRight && !best.span2)) {
+          best = { r, c, span2: hasRight };
+          if (hasRight) break;
+        }
+      }
+      if (best && best.span2) break;
+    }
+    if (best) {
+      labelAnchors.set(`${best.r},${best.c}`, {
+        name: districts[rid] || FALLBACK_DISTRICTS[rid % FALLBACK_DISTRICTS.length],
+        span2: best.span2,
+      });
+    }
+  }
+
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
       const reg = grid[r][c];
@@ -292,11 +347,23 @@ function buildBoardDOM() {
       cell.dataset.r = String(r);
       cell.dataset.c = String(c);
 
-      // Thick borders where adjacent cells belong to a different region
-      if (r === 0 || grid[r - 1][c] !== reg) cell.classList.add('b-top');
-      if (r === n - 1 || grid[r + 1][c] !== reg) cell.classList.add('b-bottom');
-      if (c === 0 || grid[r][c - 1] !== reg) cell.classList.add('b-left');
-      if (c === n - 1 || grid[r][c + 1] !== reg) cell.classList.add('b-right');
+      // Cream city-road borders strictly between different interior districts
+      if (r > 0 && grid[r - 1][c] !== reg) cell.classList.add('b-top');
+      if (r < n - 1 && grid[r + 1][c] !== reg) cell.classList.add('b-bottom');
+      if (c > 0 && grid[r][c - 1] !== reg) cell.classList.add('b-left');
+      if (c < n - 1 && grid[r][c + 1] !== reg) cell.classList.add('b-right');
+
+      const anchor = labelAnchors.get(`${r},${c}`);
+      if (anchor) {
+        const lbl = document.createElement('span');
+        lbl.className = `district-label${anchor.span2 ? ' span-2' : ''}`;
+        lbl.textContent = anchor.name;
+        cell.appendChild(lbl);
+      }
+
+      const markSlot = document.createElement('span');
+      markSlot.className = 'mark-slot';
+      cell.appendChild(markSlot);
 
       boardEl.appendChild(cell);
     }
@@ -415,12 +482,15 @@ function renderBoard() {
     const desiredType = val === 2 ? 'pin' : val === 1 || isAutoX ? 'x' : 'empty';
     if (cell.dataset.rendered !== desiredType) {
       cell.dataset.rendered = desiredType;
-      if (desiredType === 'pin') {
-        cell.innerHTML = PIN_SVG;
-      } else if (desiredType === 'x') {
-        cell.innerHTML = X_SVG;
-      } else {
-        cell.innerHTML = '';
+      const slot = cell.querySelector('.mark-slot');
+      if (slot) {
+        if (desiredType === 'pin') {
+          slot.innerHTML = PIN_SVG;
+        } else if (desiredType === 'x') {
+          slot.innerHTML = X_SVG;
+        } else {
+          slot.innerHTML = '';
+        }
       }
     }
   }
@@ -430,12 +500,12 @@ function renderBoard() {
   if (won) {
     statusPill.textContent = 'Alle Check-ins perfekt platziert!';
     statusPill.classList.add('is-win');
-  } else if (reasons.length > 0) {
-    statusPill.textContent = reasons[0];
-    statusPill.classList.add('is-error');
   } else if (hintMessage) {
     statusPill.textContent = hintMessage;
     statusPill.classList.add('is-hint');
+  } else if (reasons.length > 0) {
+    statusPill.textContent = 'Hol dir zum Trost eine Umarmung 🤗';
+    statusPill.classList.add('is-error');
   } else {
     const remaining = n - pins.length;
     statusPill.textContent =
@@ -662,7 +732,7 @@ btnHint.addEventListener('click', () => {
     for (let c = 0; c < n; c++) {
       if (board[r][c] === 2 && !solSet.has(`${r},${c}`)) {
         hintCell = { r, c, type: 'warn' };
-        hintMessage = 'Tipp: Dieser Check-in sitzt nicht richtig.';
+        hintMessage = 'Keine Werbung, yuhuuu! 🎉';
         renderBoard();
         return;
       }
@@ -688,7 +758,7 @@ btnHint.addEventListener('click', () => {
     pushUndo();
     board[r][c] = 2;
     hintCell = { r, c, type: 'good' };
-    hintMessage = 'Tipp: Hier gehört ein Check-in hin!';
+    hintMessage = 'Keine Werbung, yuhuuu! 🎉';
     playTone('pin');
     renderBoard();
   }
